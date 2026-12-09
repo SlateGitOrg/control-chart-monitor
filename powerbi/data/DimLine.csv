@@ -1,0 +1,7 @@
+LineKey,LineId,LineName,ProductKey,PacksPerMinute,RunHoursPerYear,CostPerGram
+1,L1,Line 1,1,72.0,5400.0,0.0035
+2,L2,Line 2,1,72.0,5400.0,0.0035
+3,L3,Line 3,1,66.0,5400.0,0.0035
+4,L4,Line 4,1,70.0,5400.0,0.0035
+5,L5,Line 5,2,110.0,5000.0,0.0042
+6,L6,Line 6,1,68.0,5400.0,0.0035

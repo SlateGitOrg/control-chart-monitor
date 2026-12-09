@@ -1,0 +1,112 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schema/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "xbarChart01",
+  "position": {
+    "x": 272,
+    "y": 16,
+    "z": 0,
+    "height": 330,
+    "width": 992
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSubgroup"
+                    }
+                  },
+                  "Property": "Seq"
+                }
+              },
+              "queryRef": "FactSubgroup.Seq",
+              "nativeQueryRef": "Seq"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSubgroup"
+                    }
+                  },
+                  "Property": "Subgroup Mean"
+                }
+              },
+              "queryRef": "FactSubgroup.Subgroup Mean",
+              "nativeQueryRef": "Subgroup Mean"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactLimits"
+                    }
+                  },
+                  "Property": "CL"
+                }
+              },
+              "queryRef": "FactLimits.CL",
+              "nativeQueryRef": "CL"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactLimits"
+                    }
+                  },
+                  "Property": "UCL"
+                }
+              },
+              "queryRef": "FactLimits.UCL",
+              "nativeQueryRef": "UCL"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactLimits"
+                    }
+                  },
+                  "Property": "LCL"
+                }
+              },
+              "queryRef": "FactLimits.LCL",
+              "nativeQueryRef": "LCL"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'X-bar chart, frozen Phase I limits'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

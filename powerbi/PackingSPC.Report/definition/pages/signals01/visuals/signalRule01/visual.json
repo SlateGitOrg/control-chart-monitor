@@ -1,0 +1,80 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schema/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "signalRule01",
+  "position": {
+    "x": 792,
+    "y": 16,
+    "z": 0,
+    "height": 340,
+    "width": 472
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSignal"
+                    }
+                  },
+                  "Property": "Rule"
+                }
+              },
+              "queryRef": "FactSignal.Rule",
+              "nativeQueryRef": "Rule"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSignal"
+                    }
+                  },
+                  "Property": "Zone"
+                }
+              },
+              "queryRef": "FactSignal.Zone",
+              "nativeQueryRef": "Zone"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSignal"
+                    }
+                  },
+                  "Property": "Signals"
+                }
+              },
+              "queryRef": "FactSignal.Signals",
+              "nativeQueryRef": "Signals"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Signals by rule and zone'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

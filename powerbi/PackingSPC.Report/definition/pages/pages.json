@@ -1,0 +1,9 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schema/fabric/item/report/definition/pagesMetadata/1.0.0/schema.json",
+  "pageOrder": [
+    "lineChart01",
+    "signals01",
+    "giveaway01"
+  ],
+  "activePageName": "lineChart01"
+}

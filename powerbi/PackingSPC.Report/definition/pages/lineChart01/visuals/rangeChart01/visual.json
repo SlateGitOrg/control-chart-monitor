@@ -1,0 +1,112 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schema/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "rangeChart01",
+  "position": {
+    "x": 272,
+    "y": 362,
+    "z": 0,
+    "height": 330,
+    "width": 992
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSubgroup"
+                    }
+                  },
+                  "Property": "Seq"
+                }
+              },
+              "queryRef": "FactSubgroup.Seq",
+              "nativeQueryRef": "Seq"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSubgroup"
+                    }
+                  },
+                  "Property": "Subgroup Range"
+                }
+              },
+              "queryRef": "FactSubgroup.Subgroup Range",
+              "nativeQueryRef": "Subgroup Range"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactLimits"
+                    }
+                  },
+                  "Property": "Range CL"
+                }
+              },
+              "queryRef": "FactLimits.Range CL",
+              "nativeQueryRef": "Range CL"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactLimits"
+                    }
+                  },
+                  "Property": "Range UCL"
+                }
+              },
+              "queryRef": "FactLimits.Range UCL",
+              "nativeQueryRef": "Range UCL"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactLimits"
+                    }
+                  },
+                  "Property": "Range LCL"
+                }
+              },
+              "queryRef": "FactLimits.Range LCL",
+              "nativeQueryRef": "Range LCL"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'R chart'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,68 @@
+table FactSignal
+	lineageTag: f594c610-824b-5e99-8e66-867d40c84778
+
+	/// Rule firings: one row per rule that fired, so a subgroup that trips rules 1 and 2 counts twice.
+	measure Signals = COUNTROWS(FactSignal) + 0
+		formatString: #,0
+		lineageTag: 2a41cbc9-9d94-5b64-a5e0-200f980efb55
+
+	/// Signalled subgroups per 100 Phase II subgroups. The numerator counts each subgroup once however many rules or charts fired on it (a rule 1 and a rule 2 row on the same SubgroupKey is one signalled subgroup), so it is a subgroup-level rate; Signals above counts firings. FactSignal reaches DimLine and DimDate through FactSubgroup, so a slicer filters numerator and denominator alike.
+	measure 'Signals per 100 Subgroups' = DIVIDE(DISTINCTCOUNT(FactSignal[SubgroupKey]) * 100, CALCULATE(COUNTROWS(FactSubgroup), FactSubgroup[Phase] = "II"))
+		formatString: 0.00
+		lineageTag: 2a12fc70-c9bf-5e1a-adef-1dea538502a6
+
+	column SignalKey
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: SignalKey
+		lineageTag: c3e8259f-1ed5-5344-9adf-03cc67af1100
+
+	column LineKey
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: LineKey
+		lineageTag: a26e2f88-63d3-525a-9a65-6ba264664bf6
+
+	column SubgroupKey
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: SubgroupKey
+		lineageTag: b8f027cd-06bb-567d-b3ed-5d76bd86a8fa
+
+	column DateKey
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: DateKey
+		lineageTag: 76bc5a3f-b4c2-53a5-8976-eaaccb7d4a38
+
+	column Chart
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Chart
+		lineageTag: f6e19f28-57ce-5b66-b527-c4c356936ca3
+
+	column Rule
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Rule
+		lineageTag: 3949ee2e-8969-506d-b3f7-fc3d3d4440d0
+
+	column Zone
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Zone
+		lineageTag: 9627df07-c5e2-5642-b128-f765840d107f
+
+	partition FactSignal = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents(DataFolder & "\FactSignal.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+			    Typed = Table.TransformColumnTypes(Promoted, {{"SignalKey", Int64.Type}, {"LineKey", Int64.Type}, {"SubgroupKey", Int64.Type}, {"DateKey", Int64.Type}, {"Chart", type text}, {"Rule", Int64.Type}, {"Zone", type text}}, "en-US")
+			in
+			    Typed

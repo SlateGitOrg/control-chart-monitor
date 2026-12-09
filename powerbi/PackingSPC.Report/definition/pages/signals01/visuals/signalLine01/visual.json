@@ -1,0 +1,80 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schema/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "signalLine01",
+  "position": {
+    "x": 16,
+    "y": 372,
+    "z": 0,
+    "height": 320,
+    "width": 1248
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimLine"
+                    }
+                  },
+                  "Property": "LineName"
+                }
+              },
+              "queryRef": "DimLine.LineName",
+              "nativeQueryRef": "LineName"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSignal"
+                    }
+                  },
+                  "Property": "Signals"
+                }
+              },
+              "queryRef": "FactSignal.Signals",
+              "nativeQueryRef": "Signals"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSignal"
+                    }
+                  },
+                  "Property": "Signals per 100 Subgroups"
+                }
+              },
+              "queryRef": "FactSignal.Signals per 100 Subgroups",
+              "nativeQueryRef": "Signals per 100 Subgroups"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Signal rate by line'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

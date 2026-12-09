@@ -1,0 +1,122 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schema/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "giveTable01",
+  "position": {
+    "x": 16,
+    "y": 372,
+    "z": 0,
+    "height": 320,
+    "width": 1248
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimLine"
+                    }
+                  },
+                  "Property": "LineName"
+                }
+              },
+              "queryRef": "DimLine.LineName",
+              "nativeQueryRef": "LineName"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactTarget"
+                    }
+                  },
+                  "Property": "LegalTarget"
+                }
+              },
+              "queryRef": "FactTarget.LegalTarget",
+              "nativeQueryRef": "LegalTarget"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactTarget"
+                    }
+                  },
+                  "Property": "CurrentMean"
+                }
+              },
+              "queryRef": "FactTarget.CurrentMean",
+              "nativeQueryRef": "CurrentMean"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactTarget"
+                    }
+                  },
+                  "Property": "Target Gap g"
+                }
+              },
+              "queryRef": "FactTarget.Target Gap g",
+              "nativeQueryRef": "Target Gap g"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactTarget"
+                    }
+                  },
+                  "Property": "Giveaway Cost"
+                }
+              },
+              "queryRef": "FactTarget.Giveaway Cost",
+              "nativeQueryRef": "Giveaway Cost"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactTarget"
+                    }
+                  },
+                  "Property": "Packs Below T1 %"
+                }
+              },
+              "queryRef": "FactTarget.Packs Below T1 %",
+              "nativeQueryRef": "Packs Below T1 %"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Legal target and giveaway'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

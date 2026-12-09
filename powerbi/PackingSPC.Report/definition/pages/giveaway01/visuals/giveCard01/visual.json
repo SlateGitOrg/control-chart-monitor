@@ -1,0 +1,52 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schema/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "giveCard01",
+  "position": {
+    "x": 652,
+    "y": 16,
+    "z": 0,
+    "height": 120,
+    "width": 300
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactTarget"
+                    }
+                  },
+                  "Property": "Giveaway g per Pack"
+                }
+              },
+              "queryRef": "FactTarget.Giveaway g per Pack",
+              "nativeQueryRef": "Giveaway g per Pack"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Giveaway g per pack'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

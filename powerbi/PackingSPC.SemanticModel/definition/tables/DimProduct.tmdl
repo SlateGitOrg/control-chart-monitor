@@ -1,0 +1,55 @@
+table DimProduct
+	lineageTag: e773cebe-043b-5fe9-b011-8001d4b84ab0
+
+	column ProductKey
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: ProductKey
+		lineageTag: 95bedfa0-a146-5ecd-968a-483f1ac3a4fc
+
+	column ProductId
+		dataType: string
+		summarizeBy: none
+		sourceColumn: ProductId
+		lineageTag: e5fa7c54-d1bc-562d-b372-03baf6d3aa83
+
+	column ProductName
+		dataType: string
+		summarizeBy: none
+		sourceColumn: ProductName
+		lineageTag: b048ab0c-9d67-5ae0-b37d-32b87206d682
+
+	column NominalG
+		dataType: double
+		summarizeBy: none
+		sourceColumn: NominalG
+		lineageTag: b530627a-928f-5690-8a96-b48258fe555c
+
+	column TneG
+		dataType: double
+		summarizeBy: none
+		sourceColumn: TneG
+		lineageTag: ff401840-acf8-5589-a32d-c789250a2d34
+
+	column T1G
+		dataType: double
+		summarizeBy: none
+		sourceColumn: T1G
+		lineageTag: aaa597b1-9e6f-53cb-b3cb-a84dc7970ed4
+
+	column T2G
+		dataType: double
+		summarizeBy: none
+		sourceColumn: T2G
+		lineageTag: 35b54c29-d507-52d6-8bd2-b437002be11f
+
+	partition DimProduct = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents(DataFolder & "\DimProduct.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+			    Typed = Table.TransformColumnTypes(Promoted, {{"ProductKey", Int64.Type}, {"ProductId", type text}, {"ProductName", type text}, {"NominalG", type number}, {"TneG", type number}, {"T1G", type number}, {"T2G", type number}}, "en-US")
+			in
+			    Typed

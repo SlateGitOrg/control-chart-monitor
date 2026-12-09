@@ -1,0 +1,38 @@
+table DimDate
+	lineageTag: 73800974-875d-5790-b244-1b0082efb9e6
+
+	column DateKey
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: DateKey
+		lineageTag: a39aef8b-58c6-5d4d-95ec-289ebafb9405
+
+	column Date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: Date
+		lineageTag: 91b05ac6-b845-5a96-a9c4-63cbff39f2d6
+
+	column DayNumber
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: DayNumber
+		lineageTag: 6414317f-8ba6-5755-9dda-784c8930d7ef
+
+	column WeekdayName
+		dataType: string
+		summarizeBy: none
+		sourceColumn: WeekdayName
+		lineageTag: c80777f2-52c5-5300-a811-517b22512e07
+
+	partition DimDate = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents(DataFolder & "\DimDate.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+			    Typed = Table.TransformColumnTypes(Promoted, {{"DateKey", Int64.Type}, {"Date", type date}, {"DayNumber", Int64.Type}, {"WeekdayName", type text}}, "en-US")
+			in
+			    Typed

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schema/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "giveCard02",
+  "position": {
+    "x": 968,
+    "y": 16,
+    "z": 0,
+    "height": 120,
+    "width": 296
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactTarget"
+                    }
+                  },
+                  "Property": "Packs Below T1 %"
+                }
+              },
+              "queryRef": "FactTarget.Packs Below T1 %",
+              "nativeQueryRef": "Packs Below T1 %"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Packs below T1'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

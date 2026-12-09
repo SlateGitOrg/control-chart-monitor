@@ -1,0 +1,31 @@
+table DimShift
+	lineageTag: e1bc6309-9687-51cc-9a9a-937dad9db5d5
+
+	column ShiftKey
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: ShiftKey
+		lineageTag: 25976972-d27a-54a7-b6e0-7fa3714d27ca
+
+	column ShiftName
+		dataType: string
+		summarizeBy: none
+		sourceColumn: ShiftName
+		lineageTag: 3fd165f4-680c-5fbb-8e0f-5a580f729485
+
+	column StartTime
+		dataType: string
+		summarizeBy: none
+		sourceColumn: StartTime
+		lineageTag: 21b1105b-80f7-5b2f-9490-58de150bd005
+
+	partition DimShift = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents(DataFolder & "\DimShift.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+			    Typed = Table.TransformColumnTypes(Promoted, {{"ShiftKey", Int64.Type}, {"ShiftName", type text}, {"StartTime", type text}}, "en-US")
+			in
+			    Typed

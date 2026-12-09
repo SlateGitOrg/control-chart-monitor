@@ -1,0 +1,85 @@
+table FactSubgroup
+	lineageTag: b8c6432e-94cf-5d09-9d43-ec934483c612
+
+	measure 'Subgroup Mean' = AVERAGE(FactSubgroup[Mean])
+		formatString: 0.000
+		lineageTag: de0a2816-6b1e-563c-9c51-a34237aaf992
+
+	measure 'Subgroup Range' = AVERAGE(FactSubgroup[Range])
+		formatString: 0.000
+		lineageTag: a962754f-7b4b-5901-a22f-65ef7ffeaac0
+
+	column SubgroupKey
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: SubgroupKey
+		lineageTag: f9d0e428-dd15-5019-a226-5c452a5ffcca
+
+	column LineKey
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: LineKey
+		lineageTag: ac0331d2-a345-5dc1-a26f-70326c90c960
+
+	column DateKey
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: DateKey
+		lineageTag: a72a840c-06b9-5cc8-87c0-7fa1631e87ad
+
+	column ShiftKey
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: ShiftKey
+		lineageTag: 06acc6fe-79a2-5860-88fe-0aa88adfb943
+
+	column Slot
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Slot
+		lineageTag: 70a60924-6624-5ba3-93a7-ed9f91cded49
+
+	column Seq
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Seq
+		lineageTag: c8bac3c3-ea69-5531-a5ea-a94b14cc38b6
+
+	column Mean
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Mean
+		lineageTag: 83c83ae4-6b20-5888-9e3c-4e2b457900b2
+
+	column Range
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Range
+		lineageTag: e3d3965e-9cf9-59dc-95c3-b7dfd4fdbbf1
+
+	column PeriodKey
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: PeriodKey
+		lineageTag: a8855e4c-1c18-5cc7-9992-690fd37ffbe8
+
+	column Phase
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Phase
+		lineageTag: b02b1e83-adcf-5eb4-b707-84df4a6c92ee
+
+	partition FactSubgroup = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents(DataFolder & "\FactSubgroup.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+			    Typed = Table.TransformColumnTypes(Promoted, {{"SubgroupKey", Int64.Type}, {"LineKey", Int64.Type}, {"DateKey", Int64.Type}, {"ShiftKey", Int64.Type}, {"Slot", Int64.Type}, {"Seq", Int64.Type}, {"Mean", type number}, {"Range", type number}, {"PeriodKey", Int64.Type}, {"Phase", type text}}, "en-US")
+			in
+			    Typed

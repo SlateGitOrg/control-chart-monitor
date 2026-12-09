@@ -1,0 +1,97 @@
+table FactTarget
+	lineageTag: 5a5939a4-e003-5e2b-ba45-d0f18ecbb9af
+
+	/// FactTarget is related to DimLine only: a date slicer does not move the trailing window it was computed on.
+	measure 'Giveaway g per Pack' = DIVIDE(SUMX(FactTarget, MAX(FactTarget[CurrentMean] - FactTarget[LegalTarget], 0) * FactTarget[AnnualPacks]), SUM(FactTarget[AnnualPacks]))
+		formatString: 0.00
+		lineageTag: bce70d1d-df62-519a-b6af-e6b241c3b563
+
+	measure 'Giveaway Cost' = SUMX(FactTarget, MAX(FactTarget[CurrentMean] - FactTarget[LegalTarget], 0) * FactTarget[AnnualPacks] * FactTarget[CostPerGram])
+		formatString: #,0
+		lineageTag: b35acd58-df72-58f5-88fe-e99e95bcc197
+
+	measure 'Packs Below T1 %' = DIVIDE(SUMX(FactTarget, FactTarget[PacksBelowT1Share] * FactTarget[AnnualPacks]), SUM(FactTarget[AnnualPacks]))
+		formatString: 0.00%
+		lineageTag: f65e4faf-55e3-5fe7-8727-2dc6f4577792
+
+	measure 'Target Gap g' = DIVIDE(SUMX(FactTarget, (FactTarget[CurrentMean] - FactTarget[LegalTarget]) * FactTarget[AnnualPacks]), SUM(FactTarget[AnnualPacks]))
+		formatString: 0.00
+		lineageTag: 31da942f-60cf-5153-a798-36bb91865bd4
+
+	column TargetKey
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: TargetKey
+		lineageTag: 3877bf04-2ff9-535f-8662-1122109c23c3
+
+	column LineKey
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: LineKey
+		lineageTag: 33d6f25b-1dde-5080-9f33-d212aa7d7002
+
+	column FirstDay
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: FirstDay
+		lineageTag: 7857e04d-52cb-5650-9a84-a01e2b3c6300
+
+	column LastDay
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: LastDay
+		lineageTag: 82447e11-5fe6-5094-b011-73f5be1ad464
+
+	column SigmaHat
+		dataType: double
+		summarizeBy: none
+		sourceColumn: SigmaHat
+		lineageTag: 792323ee-61c8-563d-a68d-9d32589e9b58
+
+	column CurrentMean
+		dataType: double
+		summarizeBy: none
+		sourceColumn: CurrentMean
+		lineageTag: 13ccfa83-c087-5ef6-8160-2a86e7fe409e
+
+	column LegalTarget
+		dataType: double
+		summarizeBy: none
+		sourceColumn: LegalTarget
+		lineageTag: 9bc0b259-a2bb-5e3d-8a67-0fea4f927942
+
+	column T1G
+		dataType: double
+		summarizeBy: none
+		sourceColumn: T1G
+		lineageTag: 0a4cddaa-e6b4-5a07-a93d-b5db9bc83031
+
+	column AnnualPacks
+		dataType: double
+		summarizeBy: none
+		sourceColumn: AnnualPacks
+		lineageTag: 9604c3c0-21a0-5902-a50e-2f1ceab5d35e
+
+	column CostPerGram
+		dataType: double
+		summarizeBy: none
+		sourceColumn: CostPerGram
+		lineageTag: 574a3e39-0a3d-557a-aa7d-ae7fda221da0
+
+	column PacksBelowT1Share
+		dataType: double
+		summarizeBy: none
+		sourceColumn: PacksBelowT1Share
+		lineageTag: f19304b4-d882-54a4-9cde-15b10331c4a6
+
+	partition FactTarget = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents(DataFolder & "\FactTarget.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+			    Typed = Table.TransformColumnTypes(Promoted, {{"TargetKey", Int64.Type}, {"LineKey", Int64.Type}, {"FirstDay", Int64.Type}, {"LastDay", Int64.Type}, {"SigmaHat", type number}, {"CurrentMean", type number}, {"LegalTarget", type number}, {"T1G", type number}, {"AnnualPacks", type number}, {"CostPerGram", type number}, {"PacksBelowT1Share", type number}}, "en-US")
+			in
+			    Typed

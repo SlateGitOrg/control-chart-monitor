@@ -1,0 +1,88 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schema/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "signalDays01",
+  "position": {
+    "x": 16,
+    "y": 16,
+    "z": 0,
+    "height": 340,
+    "width": 760
+  },
+  "visual": {
+    "visualType": "columnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDate"
+                    }
+                  },
+                  "Property": "DayNumber"
+                }
+              },
+              "queryRef": "DimDate.DayNumber",
+              "nativeQueryRef": "DayNumber"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSignal"
+                    }
+                  },
+                  "Property": "Signals"
+                }
+              },
+              "queryRef": "FactSignal.Signals",
+              "nativeQueryRef": "Signals"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSignal"
+                    }
+                  },
+                  "Property": "Chart"
+                }
+              },
+              "queryRef": "FactSignal.Chart",
+              "nativeQueryRef": "Chart"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Signals per production day'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

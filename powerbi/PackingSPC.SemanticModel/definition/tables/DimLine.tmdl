@@ -1,0 +1,56 @@
+table DimLine
+	lineageTag: f02e1d19-f81e-5900-898f-6ae96a11d7f8
+
+	column LineKey
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: LineKey
+		lineageTag: 36f0bb27-337c-55b5-8a62-8587625eecf5
+
+	column LineId
+		dataType: string
+		summarizeBy: none
+		sourceColumn: LineId
+		lineageTag: a5836dcc-9705-51d6-9ff6-a49ea958ee06
+
+	column LineName
+		dataType: string
+		summarizeBy: none
+		sourceColumn: LineName
+		lineageTag: 69b76dca-927e-59c4-9c8e-068772e5fe63
+
+	column ProductKey
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: ProductKey
+		lineageTag: 9e82b5a9-c995-55ec-853f-4ec9bf6ac1d8
+
+	column PacksPerMinute
+		dataType: double
+		summarizeBy: none
+		sourceColumn: PacksPerMinute
+		lineageTag: 0ace1cc7-7ab9-518b-adae-05171b7478d1
+
+	column RunHoursPerYear
+		dataType: double
+		summarizeBy: none
+		sourceColumn: RunHoursPerYear
+		lineageTag: cda86a45-0f8b-54c6-a847-a2ecd0c5a571
+
+	column CostPerGram
+		dataType: double
+		summarizeBy: none
+		sourceColumn: CostPerGram
+		lineageTag: 849c0373-12ff-5e9d-884c-e740bbd94fbf
+
+	partition DimLine = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents(DataFolder & "\DimLine.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+			    Typed = Table.TransformColumnTypes(Promoted, {{"LineKey", Int64.Type}, {"LineId", type text}, {"LineName", type text}, {"ProductKey", Int64.Type}, {"PacksPerMinute", type number}, {"RunHoursPerYear", type number}, {"CostPerGram", type number}}, "en-US")
+			in
+			    Typed

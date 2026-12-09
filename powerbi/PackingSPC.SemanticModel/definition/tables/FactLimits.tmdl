@@ -1,0 +1,129 @@
+table FactLimits
+	lineageTag: cde64df8-da3b-5199-aae7-bb2ce11140b9
+
+	/// The limits row of the period that holds the visible subgroup. TREATAS is needed because a filter on FactSubgroup does not flow to FactLimits (the one side). When several periods are in context SELECTEDVALUE returns blank instead of a wrong limit.
+	measure CL = CALCULATE(SELECTEDVALUE(FactLimits[XbarCL]), TREATAS(VALUES(FactSubgroup[PeriodKey]), FactLimits[PeriodKey]))
+		formatString: 0.000
+		lineageTag: 7e650fb8-357a-5dce-b97f-f79b6b4d82ca
+
+	measure UCL = CALCULATE(SELECTEDVALUE(FactLimits[XbarUCL]), TREATAS(VALUES(FactSubgroup[PeriodKey]), FactLimits[PeriodKey]))
+		formatString: 0.000
+		lineageTag: 23ada4ae-5b74-5aa1-9deb-145263f1a88b
+
+	measure LCL = CALCULATE(SELECTEDVALUE(FactLimits[XbarLCL]), TREATAS(VALUES(FactSubgroup[PeriodKey]), FactLimits[PeriodKey]))
+		formatString: 0.000
+		lineageTag: c65d7511-5d28-5db2-9f46-c7c4bce5523c
+
+	measure 'Range CL' = CALCULATE(SELECTEDVALUE(FactLimits[RangeCL]), TREATAS(VALUES(FactSubgroup[PeriodKey]), FactLimits[PeriodKey]))
+		formatString: 0.000
+		lineageTag: be9dde45-35f6-5d34-bbdc-956497d23b25
+
+	measure 'Range UCL' = CALCULATE(SELECTEDVALUE(FactLimits[RangeUCL]), TREATAS(VALUES(FactSubgroup[PeriodKey]), FactLimits[PeriodKey]))
+		formatString: 0.000
+		lineageTag: 0bb15d38-760d-52a9-98f9-f627f5ecbef9
+
+	measure 'Range LCL' = CALCULATE(SELECTEDVALUE(FactLimits[RangeLCL]), TREATAS(VALUES(FactSubgroup[PeriodKey]), FactLimits[PeriodKey]))
+		formatString: 0.000
+		lineageTag: 957dad76-0640-5e88-bfca-4e3bcb6ecee6
+
+	column PeriodKey
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: PeriodKey
+		lineageTag: 445f06a7-3083-529a-b5aa-70ee59eee9c5
+
+	column LineKey
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: LineKey
+		lineageTag: dd60dd23-92af-505e-bfd5-b6d5ed96af15
+
+	column PeriodId
+		dataType: string
+		summarizeBy: none
+		sourceColumn: PeriodId
+		lineageTag: ec11a89b-9368-5c0e-8276-c246365139db
+
+	column PeriodNumber
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: PeriodNumber
+		lineageTag: 2f9519ca-2d54-5c9e-88da-89b9c1c9d675
+
+	column StartSeq
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: StartSeq
+		lineageTag: 2f5e2547-5bc2-5c04-beb9-d1a3d86829b4
+
+	column EndSeq
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: EndSeq
+		lineageTag: 0208b285-d3b1-5d49-bd99-e2edb902fe18
+
+	column BaselineRetained
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: BaselineRetained
+		lineageTag: 90a4e503-e8ec-5e5d-b7dc-ef4a5b6a8771
+
+	column Passes
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Passes
+		lineageTag: 5898f390-a892-5aac-b571-b7939a7a7ac3
+
+	column SigmaHat
+		dataType: double
+		summarizeBy: none
+		sourceColumn: SigmaHat
+		lineageTag: a0224a95-8baa-5eb4-b2fa-760d0a9ec8df
+
+	column XbarCL
+		dataType: double
+		summarizeBy: none
+		sourceColumn: XbarCL
+		lineageTag: 8e0bff0b-b644-5c6c-aa91-315158a0b3fe
+
+	column XbarUCL
+		dataType: double
+		summarizeBy: none
+		sourceColumn: XbarUCL
+		lineageTag: 56f80dfe-2bf1-5aae-8b08-df23c0fcc67c
+
+	column XbarLCL
+		dataType: double
+		summarizeBy: none
+		sourceColumn: XbarLCL
+		lineageTag: c1ff769b-d02f-524d-9a7b-6125b7018f56
+
+	column RangeCL
+		dataType: double
+		summarizeBy: none
+		sourceColumn: RangeCL
+		lineageTag: 39f07ea3-ea82-55ac-87dd-b1c9a0eedf7f
+
+	column RangeUCL
+		dataType: double
+		summarizeBy: none
+		sourceColumn: RangeUCL
+		lineageTag: d016421f-2927-5cc8-97f1-78a8f95cccc1
+
+	column RangeLCL
+		dataType: double
+		summarizeBy: none
+		sourceColumn: RangeLCL
+		lineageTag: 9afcdeea-8598-58fd-8bd1-f6759d7169df
+
+	partition FactLimits = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents(DataFolder & "\FactLimits.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+			    Typed = Table.TransformColumnTypes(Promoted, {{"PeriodKey", Int64.Type}, {"LineKey", Int64.Type}, {"PeriodId", type text}, {"PeriodNumber", Int64.Type}, {"StartSeq", Int64.Type}, {"EndSeq", Int64.Type}, {"BaselineRetained", Int64.Type}, {"Passes", Int64.Type}, {"SigmaHat", type number}, {"XbarCL", type number}, {"XbarUCL", type number}, {"XbarLCL", type number}, {"RangeCL", type number}, {"RangeUCL", type number}, {"RangeLCL", type number}}, "en-US")
+			in
+			    Typed

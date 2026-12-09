@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "control-chart-monitor"
+version = "0.1.0"
+description = "X-bar and R charts for snack bagging lines: frozen Phase I limits, Western Electric run lengths, legal fill targets and a Power BI model."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "control-chart-monitor contributors" }]
+keywords = ["statistical-process-control", "control-charts", "power-bi", "manufacturing"]
+dependencies = [
+    "duckdb>=1.1",
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "pyyaml>=6.0",
+    "scipy>=1.12",
+    "typer>=0.12",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+control-chart-monitor = "control_chart_monitor.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/control_chart_monitor"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = [".tmp"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["typer.Option", "typer.Argument"]

@@ -1,0 +1,27 @@
+relationship 04ac3e2c-0587-55e3-9a1c-2ae20a3ded1e
+	fromColumn: FactSubgroup.LineKey
+	toColumn: DimLine.LineKey
+
+relationship 6a19ce2e-e7c6-5315-9e74-d0aa8663c7b2
+	fromColumn: FactSubgroup.DateKey
+	toColumn: DimDate.DateKey
+
+relationship 3295fbc0-af76-5352-b3d9-fc95aa73915d
+	fromColumn: FactSubgroup.ShiftKey
+	toColumn: DimShift.ShiftKey
+
+relationship df78dfbf-d573-5664-9d77-7c13dd51bcc2
+	fromColumn: FactSubgroup.PeriodKey
+	toColumn: FactLimits.PeriodKey
+
+relationship add0c118-a6d3-580b-b54a-bf2c51c921aa
+	fromColumn: FactSignal.SubgroupKey
+	toColumn: FactSubgroup.SubgroupKey
+
+relationship 8e679f1a-aee2-5716-b6cb-17c77554c0f0
+	fromColumn: FactTarget.LineKey
+	toColumn: DimLine.LineKey
+
+relationship f959fa72-57fd-52a4-a266-99e44ff056c6
+	fromColumn: DimLine.ProductKey
+	toColumn: DimProduct.ProductKey

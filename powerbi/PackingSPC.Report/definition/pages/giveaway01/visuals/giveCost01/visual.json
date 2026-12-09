@@ -1,0 +1,70 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schema/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "giveCost01",
+  "position": {
+    "x": 16,
+    "y": 16,
+    "z": 0,
+    "height": 340,
+    "width": 620
+  },
+  "visual": {
+    "visualType": "barChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimLine"
+                    }
+                  },
+                  "Property": "LineName"
+                }
+              },
+              "queryRef": "DimLine.LineName",
+              "nativeQueryRef": "LineName"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactTarget"
+                    }
+                  },
+                  "Property": "Giveaway Cost"
+                }
+              },
+              "queryRef": "FactTarget.Giveaway Cost",
+              "nativeQueryRef": "Giveaway Cost"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Annual giveaway cost by line'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,32 @@
+# Pack-size rules and line economics for the average-quantity (target mean) calculation.
+#
+# A pack batch complies when
+#   1. the mean content is at least the nominal quantity,
+#   2. no more than 2.5% of packs are below T1 = nominal - TNE (tolerable negative error),
+#   3. T2 = nominal - 2 x TNE is practically never reached.
+subgroup_size: 5
+sample_interval_minutes: 15
+max_share_below_t1: 0.025
+t2_never_probability: 0.0001
+
+# Tolerable negative error by nominal quantity. A band covers from_g <= nominal < to_g and gives
+# the TNE either as a percentage of nominal or in grams.
+tne_bands:
+  - { from_g: 5, to_g: 50, tne_pct: 9 }
+  - { from_g: 50, to_g: 100, tne_g: 4.5 }
+  - { from_g: 100, to_g: 200, tne_pct: 4.5 }
+  - { from_g: 200, to_g: 300, tne_g: 9 }
+  - { from_g: 300, to_g: 500, tne_pct: 3 }
+
+products:
+  SNK150: { name: "Salted crisps 150 g", nominal_g: 150 }
+  SNK040: { name: "Salted crisps 40 g", nominal_g: 40 }
+
+# Packs per year = packs_per_minute x 60 x run_hours_per_year; cost is per gram of product.
+lines:
+  L1: { name: "Line 1", product: SNK150, packs_per_minute: 72, run_hours_per_year: 5400, cost_per_gram: 0.0035 }
+  L2: { name: "Line 2", product: SNK150, packs_per_minute: 72, run_hours_per_year: 5400, cost_per_gram: 0.0035 }
+  L3: { name: "Line 3", product: SNK150, packs_per_minute: 66, run_hours_per_year: 5400, cost_per_gram: 0.0035 }
+  L4: { name: "Line 4", product: SNK150, packs_per_minute: 70, run_hours_per_year: 5400, cost_per_gram: 0.0035 }
+  L5: { name: "Line 5", product: SNK040, packs_per_minute: 110, run_hours_per_year: 5000, cost_per_gram: 0.0042 }
+  L6: { name: "Line 6", product: SNK150, packs_per_minute: 68, run_hours_per_year: 5400, cost_per_gram: 0.0035 }
